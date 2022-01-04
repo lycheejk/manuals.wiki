@@ -39,20 +39,20 @@
 ![xgterm](https://github.com/lycheejk/manuals/blob/main/xgterm.jpg)
 
 ## 升级ubuntu并下载所需要的包
-一下都在ubuntu terminal或者已经打开的xgterm中进行，**如果你使用的root account就在root里下载，如果是user就在user account里下载**
-更新ubuntu
+以下都在ubuntu terminal或者已经打开的xgterm中进行，**如果你使用的root account就在root里下载，如果是user就在user account里下载**
+- 更新ubuntu
 ```
 sudo apt update
 sudo apt upgrade
 ```
-下载下载IRAF和pyraf所需要的包，在这里基本不会出什么问题。
+- 下载下载IRAF和pyraf所需要的包，在这里基本不会出什么问题。
 ```
 sudo dpkg --add-architecture i386
 sudo apt update
 sudo apt install lib32gcc-8-dev lib32gcc-7-dev lib32ncurses-dev libxmu6:i386 libxtst6:i386 libncurses5 libncurses5:i386
 sudo apt install git libx11-dev tcsh
 ```
-在下载ds9的时候可能会遇到问题，使用``sudo apt install saods9``的时候，发现无法建立连接，可能是网络的问题，可能是网址过期的问题，使用所提示的``sudo apt-get update``也无法解决。这时我们使用wget下载
+- 在下载ds9的时候可能会遇到问题，使用``sudo apt install saods9``的时候，发现无法建立连接，可能是网络的问题，可能是网址过期的问题，使用所提示的``sudo apt-get update``也无法解决。这时我们使用wget下载
 即可。
 ```
 wget ftp://ftp.iiap.res.in/support/data/ds9/ds9.linux.6.2.tar.gz #32位
@@ -62,9 +62,10 @@ chmod +x /usr/local/bin/ds9
 ds9
 ```
 然后ds9就打开了
-或者，直接在[ds9](https://ds9.si.edu)下载，执行mv以后的操作。【这里需要用到如何将mac和ubuntu文件互通，后面介绍】
 
-ds9下载成功之后，下载python3相关的程序包
+*或者，直接在[ds9](https://ds9.si.edu)下载，执行mv以后的操作。【这里需要用到如何将mac和ubuntu文件互通，后面介绍】
+
+- ds9下载成功之后，下载python3相关的程序包
 ```
 sudo apt install python3 python3-pip python3-wheel python3-matplotlib python3-numpy python3-scipy python3-astropy python3-tk python3-ipython python3-pygments python3-jedi
 
@@ -74,10 +75,10 @@ python3 -m pip install --user stsci.distutils
 python3 -m pip install --user pyraf
 ```
 
-然后下载IRAF installer
+- 然后下载IRAF installer
 ``wget -cNS ftp://siesoft:siesoft@ftp.iac.es/iraf-2.16.1_Ubu1804.run``,这一条会需要900MB，需要一些时间。
 
-最后，执行以下步骤安装iraf并设置一些变量即可
+- 最后，执行以下步骤安装iraf并设置一些变量即可
 ```
 sudo sh iraf-2.16.1_Ubu1804.run
 
@@ -85,18 +86,18 @@ echo '# IRAF-related variables' >> ~/.bash_profile
 echo 'export iraf="/opt/iraf/iraf-2.16.1/"' >> ~/.bash_profile
 echo 'export IRAFARCH="linux64"' >> ~/.bash_profile
 ```
-到这里，我们所用到的软件包就安装好了。
+- 到这里，我们所用到的软件包就安装好了。
 
 ## 使用 iraf
 
-再打开的xgterm中输入
+- 再打开的xgterm中输入
 ```
 mkdir ~/iraf
 cd ~/iraf
 mkiraf
 ```
-此时提示选择type 选择xgterm即可。
-接下来试一试pyraf是否可用
+- 此时提示选择type 选择xgterm即可。
+- 接下来试一试pyraf是否可用
 
 ```
 ds9& #此时ds9会弹出
@@ -104,7 +105,7 @@ python3
 from pyraf import iraf
 iraf.display("dev$pix",1)
 ```
-如果你出现了这样的一幅图那么恭喜你，安装成功
+- 如果你出现了这样的一幅图那么恭喜你，安装成功
 ![iraftest](https://github.com/lycheejk/manuals/blob/main/iraftest.jpg)
 
 ## 最后是macos和ubuntu中间如何分享文件
@@ -115,6 +116,15 @@ iraf.display("dev$pix",1)
   - 那么在前面下载ds9的时候就可以直接在mac电脑中下载一个linux的安装包在data_share的文件夹里，然后就可以在ubuntu里使用了。
 - 注意mac的隐私权限问题，需要给multipass 全部的权限 ：System Preferences -> Security & Privacy -> Privacy settings.
 - 最后，如果要关闭共享``multipass umount ubuntu2004-25GB``
+
+
+ref：
+1.
+https://research.iac.es/sieinvens/siepedia/pmwiki.php?n=HOWTOs.IRAFMultipassMacOS
+2. https://github.com/canonical/multipass/issues/1262
+3. https://www.iiap.res.in/files/DS9-Ubuntu_0.pdf
+4.
+https://www.golinuxhub.com/2013/06/xlib-no-protocol-specified/
 
 
 以上是iraf在macos catalina以上系统上全部的安装教程，在big sur系统上亲测可用，本人感觉已经遇到了所有可能出现的问题，如果有其它问题欢迎提问交流。
