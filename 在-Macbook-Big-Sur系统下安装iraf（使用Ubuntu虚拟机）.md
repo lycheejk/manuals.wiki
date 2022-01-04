@@ -21,7 +21,7 @@
 - 要连接我们的mac系统和ubuntu需要知道双方的ip，此时我们可以打开两个terminal窗口，一个是ubuntu terminal一个是mac terminal。在mac的终端下输入``export IP_mac=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}') ; echo $IP_mac``即可得到mac的ip 【**注意：这里的ip会随着网络的变化而变化，所以每更换一次网络需要重新查看**】
 - 继续在mac terminal中输入``multipass list``可以显示目前所有的images，此时IPv4下所显示的就是ubuntu的ip。
   - 此时，我们也许会遇到一个情况，如果使用的是VirtualBox,那么这里的IPv4只显示N/A，解决方案是在mac terminal下利用``sudo VirtualBox``打开VirtualBox的页面，在log中查看
-![ip](/Users/lychee/Documents/study/manual/iraf/ipimage.jpg)
+![ip](https://github.com/lycheejk/manuals/blob/main/ipimage.jpg)
 这个ip一般不会随网络变化，所以记住就好。
 - 记住这两个ip,我们分别叫他们IP_mac和IP_ubuntu。
 - 在mac terminal中，``xhost + IP_mac``，``xhost + IP_ubuntu``
@@ -36,7 +36,7 @@
 
     请在root account 下再次操作：在ubuntu terminal中``sudo su``进入root,再次完成上述export DISPLAY=..的操作。
 - 最后``xgterm -ls -sb``应该显示一个小窗口
-![ip](/Users/lychee/Documents/study/manual/iraf/xgterm.jpg)
+![xgterm](https://github.com/lycheejk/manuals/blob/main/xgterm.jpg)
 
 ## 升级ubuntu并下载所需要的包
 一下都在ubuntu terminal或者已经打开的xgterm中进行，**如果你使用的root account就在root里下载，如果是user就在user account里下载**
@@ -105,7 +105,7 @@ from pyraf import iraf
 iraf.display("dev$pix",1)
 ```
 如果你出现了这样的一幅图那么恭喜你，安装成功
-![ip](/Users/lychee/Documents/study/manual/iraf/iraftest.jpg)
+![iraftest](https://github.com/lycheejk/manuals/blob/main/iraftest.jpg)
 
 ## 最后是macos和ubuntu中间如何分享文件
 - 在mac电脑中先自己创建一个文件夹data_share，可以直接建在username目录下面
