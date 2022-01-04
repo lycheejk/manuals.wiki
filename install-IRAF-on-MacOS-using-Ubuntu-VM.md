@@ -118,13 +118,17 @@ iraf.display("dev$pix",1)
 - 最后，如果要关闭共享``multipass umount ubuntu2004-25GB``
 
 
+
 ref：
-1.
-https://research.iac.es/sieinvens/siepedia/pmwiki.php?n=HOWTOs.IRAFMultipassMacOS
-2. https://github.com/canonical/multipass/issues/1262
-3. https://www.iiap.res.in/files/DS9-Ubuntu_0.pdf
-4.
-https://www.golinuxhub.com/2013/06/xlib-no-protocol-specified/
+
+1.https://research.iac.es/sieinvens/siepedia/pmwiki.php?n=HOWTOs.IRAFMultipassMacOS 
+
+2. https://github.com/canonical/multipass/issues/1262 
+
+3. https://www.iiap.res.in/files/DS9-Ubuntu_0.pdf 
+
+4.https://www.golinuxhub.com/2013/06/xlib-no-protocol-specified/
+
 
 
 以上是iraf在macos catalina以上系统上全部的安装教程，在big sur系统上亲测可用，本人感觉已经遇到了所有可能出现的问题，如果有其它问题欢迎提问交流。
